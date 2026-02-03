@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+
+const testimonials = [
+  {
+    quote: "Gestti transformó completamente la forma en que gestionamos nuestro inventario. Ahora todo está organizado y accesible desde cualquier lugar.",
+    author: "Carlos Mendoza",
+    role: "Gerente en Comercial del Sur",
+    avatar: "/testimonial-avatar-1.jpg"
+  },
+  {
+    quote: "La facturación electrónica es muy sencilla con Gestti. Nos ahorra tiempo y nos mantiene al día con todas las regulaciones fiscales.",
+    author: "Ana Rodríguez",
+    role: "Contadora en Distribuidora Norte",
+    avatar: "/testimonial-avatar-2.jpg"
+  },
+  {
+    quote: "El punto de venta es súper rápido y fácil de usar. Nuestros empleados lo dominaron en minutos y nuestros clientes notan la diferencia.",
+    author: "Roberto Silva",
+    role: "Dueño de Tienda El Progreso",
+    avatar: "/testimonial-avatar-3.jpg"
+  }
+];
+---
+
+<section class="py-20 bg-white relative overflow-hidden">
+  <!-- Subtle background pattern with parallax effect -->
+  <div class="absolute inset-0 opacity-5 parallax" data-speed="0.15">
+    <div class="absolute inset-0 bg-repeat" style="background-image: url('/grid-pattern.svg');"></div>
+  </div>
+  
+  <div class="container-custom relative">
+    <div class="text-center max-w-3xl mx-auto animate-on-scroll">
+      <h2 class="text-3xl md:text-4xl font-bold">
+        Empresas que confían en Gestti
+      </h2>
+      <p class="mt-4 text-xl text-gray-600">
+        Conoce lo que nuestros clientes dicen sobre Gestti.
+      </p>
+    </div>
+    
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((testimonial, index) => (
+        <div 
+          class="testimonial-card animate-on-scroll group" 
+          style={`animation-delay: ${index * 0.15}s`}
+        >
+          <div class="flex items-center mb-6">
+            <div class="relative mr-4 overflow-hidden rounded-full transition-all duration-300 group-hover:shadow-md">
+              <img 
+                src={testimonial.avatar} 
+                alt={testimonial.author} 
+                class="w-12 h-12 rounded-full transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div>
+              <h4 class="font-semibold transition-colors duration-300 group-hover:text-gestti-green">{testimonial.author}</h4>
+              <p class="text-sm text-gray-600">{testimonial.role}</p>
+            </div>
+          </div>
+          <p class="text-gray-700 italic relative">
+            <span class="absolute -top-2 -left-1 text-4xl text-gestti-green opacity-20 transition-all duration-300 group-hover:opacity-40 group-hover:scale-110">"</span>
+            {testimonial.quote}
+            <span class="absolute -bottom-2 -right-1 text-4xl text-gestti-green opacity-20 transition-all duration-300 group-hover:opacity-40 group-hover:scale-110">"</span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

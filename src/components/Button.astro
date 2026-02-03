@@ -1,0 +1,210 @@
+---
+type CommonProps = {
+  class?: string;
+  color?: "primary" | "primary-alt";
+  size?: "sm" | "md";
+  arrow?: boolean;
+  title: string;
+  revealable?: boolean;
+  manualReveal?: boolean;
+};
+
+type AnchorProps = {
+  url: string;
+  target?: string;
+  type?: never;
+} & CommonProps;
+
+type ButtonProps = {
+  url?: never;
+  target?: never;
+  type?: "button" | "submit" | "reset";
+} & CommonProps;
+
+type Props = AnchorProps | ButtonProps;
+
+const {
+  title,
+  url,
+  target,
+  class: className = "",
+  size = "md",
+  type = "button",
+  color = "primary",
+  arrow = false,
+  revealable = true,
+  manualReveal = false,
+} = Astro.props;
+
+const Element = url ? "a" : "button";
+
+const attrs =
+  Element === "a"
+    ? {
+        target,
+        href: url,
+      }
+    : {
+        type,
+      };
+---
+
+<Element
+  class:list={[
+    "u-text btn",
+    `btn-${size}`,
+    `btn-${color}`,
+    arrow && `btn-arrow`,
+    className.toString(),
+  ]}
+  {...attrs}
+  data-sy-reveal={revealable ? "" : undefined}
+  data-sy-reveal-manual={manualReveal ? "" : undefined}
+>
+  <span>
+    <span>{title}</span>
+    <span aria-hidden>{title}</span>
+  </span>
+</Element>
+
+<style>
+  .btn {
+    --fs: var(--font-size-xs);
+    --fw: 600;
+    --text-color: var(--btn-txt-color, var(--color-white));
+    --bg-color: var(--btn-bg-color, var(--color-brand-1));
+    --hover-bg-color: var(--btn-hover-bg-color, var(--color-white));
+    --hover-text-color: var(--btn-hover-text-color, var(--color-brand-1));
+
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: var(--fs);
+    font-weight: var(--fw);
+    letter-spacing: 0.02em;
+    display: inline-block;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 100px;
+
+    &[data-sy-reveal] {
+      clip-path: inset(0 100% 0 0 round 100px);
+      transition: 0.4s var(--ease-out-cubic);
+      transform: translateX(2rem);
+      transform-origin: left;
+      transition-property: opacity, clip-path, transform;
+
+      &.is-in {
+        clip-path: inset(0 0% round 100px);
+        transform: translateX(0);
+      }
+    }
+
+    > span {
+      display: block;
+
+      &:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 99px;
+        border: 2px solid var(--bg-color);
+        z-index: 2;
+      }
+
+      > span {
+        color: var(--text-color);
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0.9375em 1.5em;
+        line-height: 1.25;
+        background: var(--bg-color);
+
+        &:first-child {
+          transition: clip-path 0.25s var(--ease-out-cubic);
+          clip-path: inset(0 0% round 100px);
+          border-radius: 100px;
+        }
+
+        &:last-child {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          padding: 0.9375em 1.5em;
+          color: var(--hover-text-color);
+          background: var(--hover-bg-color);
+          clip-path: inset(0 0% 100% 0 round 100px);
+          transition: clip-path 0.25s var(--ease-out-cubic);
+          border-radius: 100px;
+        }
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      > span {
+        > span:first-child {
+          clip-path: inset(100% 0% 0 0 round 100px);
+        }
+
+        > span:last-child {
+          clip-path: inset(0 0% 0% 0 round 100px);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--bg-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .btn-sm {
+    --fs: var(--font-size-2xs);
+  }
+
+  .btn-md {
+    --fs: var(--font-size-xs);
+  }
+
+  .btn-primary {
+    --btn-bg-color: var(--color-brand-1);
+    --btn-txt-color: var(--color-brand-2);
+    --btn-hover-bg-color: var(--color-brand-3);
+    --btn-hover-text-color: var(--color-brand-2);
+  }
+
+  .btn-primary-alt {
+    --btn-bg-color: var(--color-brand-2);
+    --btn-txt-color: var(--color-brand-3);
+    --btn-hover-bg-color: var(--color-brand-1);
+    --btn-hover-text-color: var(--color-brand-2);
+  }
+
+  .btn-arrow {
+    > span > span {
+      &:after {
+        content: "→";
+        margin-left: 0.5em;
+        display: inline-block;
+        transition: transform 0.25s var(--ease-out-cubic);
+      }
+    }
+
+    &:hover > span > span:after,
+    &:focus-visible > span > span:after {
+      transform: translateX(0.25em);
+    }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+const faqs = [
+  {
+    question: "¿Cuánto tiempo toma implementar Gestti?",
+    answer: "La mayoría de nuestros clientes pueden comenzar a usar Gestti en menos de 24 horas. Ofrecemos capacitación y soporte para que tu equipo esté listo rápidamente."
+  },
+  {
+    question: "¿Gestti cumple con las normativas fiscales?",
+    answer: "Sí, nuestra plataforma genera facturas electrónicas válidas que cumplen con todas las normativas fiscales vigentes en tu país."
+  },
+  {
+    question: "¿Cómo manejan la seguridad de los datos?",
+    answer: "Utilizamos encriptación de nivel bancario para proteger todos tus datos. Nuestros servidores cuentan con respaldos automáticos y medidas de seguridad avanzadas."
+  },
+  {
+    question: "¿Puedo personalizar la interfaz?",
+    answer: "¡Absolutamente! Gestti se adapta a tu flujo de trabajo. Puedes personalizar campos, categorías y reportes según las necesidades de tu negocio."
+  },
+  {
+    question: "¿Qué tipo de soporte ofrecen?",
+    answer: "Ofrecemos soporte técnico por correo, chat y teléfono. También contamos con una base de conocimientos completa y tutoriales en video."
+  },
+  {
+    question: "¿Cómo funciona el precio?",
+    answer: "Ofrecemos planes flexibles que se ajustan al tamaño de tu negocio. Contáctanos para obtener una cotización personalizada sin compromiso."
+  }
+];
+---
+
+<section class="py-20 bg-gestti-light relative overflow-hidden">
+  <!-- Subtle background pattern -->
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute inset-0 bg-repeat" style="background-image: url('/grid-pattern.svg');"></div>
+  </div>
+  
+  <div class="container-custom relative">
+    <div class="text-center max-w-3xl mx-auto animate-on-scroll">
+      <h2 class="text-3xl md:text-4xl font-bold">
+        Preguntas Frecuentes
+      </h2>
+      <p class="mt-4 text-xl text-gray-600">
+        Todo lo que necesitas saber sobre nuestra plataforma de gestión.
+      </p>
+    </div>
+    
+    <div class="mt-12 max-w-3xl mx-auto">
+      {faqs.map((faq, index) => (
+        <div 
+          class="mb-6 bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden animate-on-scroll faq-item hover:shadow-md transition-all duration-300"
+          style={`animation-delay: ${index * 0.1}s`}
+        >
+          <details class="group">
+            <summary class="flex justify-between items-center cursor-pointer p-6 transition-all duration-300 hover:bg-gray-50">
+              <h3 class="text-lg font-medium transition-colors duration-300 group-hover:text-gestti-green">{faq.question}</h3>
+              <div class="flex-shrink-0 ml-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 group-open:rotate-180 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </summary>
+            <div class="px-6 pb-6 text-gray-600 faq-content">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        </div>
+      ))}
+    </div>
+    
+    <div class="mt-12 text-center animate-on-scroll">
+      <p class="text-gray-600">
+        ¿Aún tienes preguntas? Estamos aquí para ayudarte.
+      </p>
+      <a href="/contact" class="mt-4 inline-flex items-center text-gestti-green font-medium hover:underline group">
+        Contáctanos 
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

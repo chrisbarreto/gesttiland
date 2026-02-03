@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '@/assets/hero-dashboard.png';
+import Button from '@/components/Button.astro';
+---
+
+<section class="pt-20 pb-16 md:pt-28 md:pb-24 overflow-hidden relative">
+  <!-- Subtle background pattern with parallax effect -->
+  <div class="absolute inset-0 opacity-5 parallax" data-speed="0.2">
+    <div class="absolute inset-0 bg-repeat" style="background-image: url('/grid-pattern.svg');"></div>
+  </div>
+  
+  <div class="container-custom relative">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="animate-on-scroll delay-0 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+          Gestiona tu negocio. <span class="hero-gradient-text">En un solo lugar</span>
+        </h1>
+        <p class="animate-on-scroll delay-1 mt-6 text-xl text-gray-600 max-w-lg">
+          Simplificamos la gestión de ventas, catálogos y entregas para que dejes de usar múltiples herramientas. Controla presupuestos, pedidos y tu punto de venta desde una única plataforma.
+        </p>
+        <div class="animate-on-scroll delay-2 mt-8 flex flex-col sm:flex-row gap-4">
+          <Button url="/book-demo" title="Solicitar Demo" color="primary" size="md" />
+          <Button url="/documentation" title="Ver Documentación" color="primary-alt" size="md" />
+        </div>
+        <div class="animate-on-scroll delay-3 mt-8 flex items-center space-x-4">
+          <div class="flex -space-x-2" role="img" aria-label="Customer testimonial avatars">
+            <img 
+              src="/testimonial-avatar-1.jpg" 
+              alt="Sarah from TechCorp" 
+              class="w-10 h-10 rounded-full border-2 border-white transition-transform duration-300 hover:scale-110 hover:z-10"
+            />
+            <img 
+              src="/testimonial-avatar-2.jpg" 
+              alt="Michael from DataFlow" 
+              class="w-10 h-10 rounded-full border-2 border-white transition-transform duration-300 hover:scale-110 hover:z-10"
+            />
+            <img 
+              src="/testimonial-avatar-3.jpg" 
+              alt="Emma from CloudSuite" 
+              class="w-10 h-10 rounded-full border-2 border-white transition-transform duration-300 hover:scale-110 hover:z-10"
+            />
+          </div>
+          <div class="text-sm text-gray-600">
+            Confiado por empresas innovadoras
+          </div>
+        </div>
+      </div>
+      
+      <div class="animate-on-scroll delay-4 -mt-8">
+        <div class="hero-image-container relative">
+          <div class="hero-image-glow absolute -inset-1 bg-gradient-to-r from-[#06d6a0] to-[#3d405b] rounded-2xl blur-sm opacity-15"></div>
+          <div class="relative bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+            <Image 
+              src={heroImage} 
+              alt="Gestti Dashboard" 
+              class="w-full h-auto transition-all duration-500"
+              width={1886}
+              height={840}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-gradient-text {
+    background: linear-gradient(135deg, #06d6a0 0%, #00a878 50%, #049b7a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    padding-bottom: 0.1em;
+  }
+
+  .hero-image-container {
+    transform: perspective(1000px) rotateY(-5deg) scale(1.10);
+    transition: transform 0.5s ease;
+  }
+
+  .hero-image-container:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.10);
+  }
+
+  .hero-image-glow {
+    transition: opacity 0.3s ease;
+  }
+
+  .hero-image-container:hover .hero-image-glow {
+    opacity: 0.6;
+  }
+</style>
+
